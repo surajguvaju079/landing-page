@@ -1,0 +1,42 @@
+export const projects = [
+  {
+    id: "1",
+    title: "Home Interior Design",
+    location: "Bhaktapur",
+    subtitle: "AT SIFAL MR. NAWARAJ TIMALSINA",
+    mainImage: "/image7.png",
+    thumbnails: ["/image8.png", "/image9.png", "/image10.png"],
+  },
+  {
+    id: "2",
+    title: "Home Interior Design",
+    location: "Bhaktapur",
+    subtitle: "AT SIFAL MR. NAWARAJ TIMALSINA",
+    mainImage: "/image7.png",
+    thumbnails: ["/image8.png", "/image9.png", "/image10.png"],
+  },
+  {
+    id: "3",
+    title: "Home Interior Design",
+    location: "Bhaktapur",
+    subtitle: "AT SIFAL MR. NAWARAJ TIMALSINA",
+    mainImage: "/image7.png",
+    thumbnails: ["/image8.png", "/image9.png", "/image10.png"],
+  },
+  {
+    id: "4",
+    title: "Living Room Makeover",
+    location: "Kathmandu",
+    subtitle: "AT MAHARAJGUNJ MR. BIKASH SHRESTHA",
+    mainImage: "/image7.png",
+    thumbnails: ["/image8.png", "/image9.png", "/image10.png"],
+  },
+  {
+    id: "5",
+    title: "Office Interior Design",
+    location: "Lalitpur",
+    subtitle: "AT PATAN MS. SUNITA MAHARJAN",
+    mainImage: "/image7.png",
+    thumbnails: ["/image8.png", "/image9.png", "/image10.png"],
+  },
+];
