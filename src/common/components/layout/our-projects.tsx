@@ -52,73 +52,78 @@ export default function OurProjects() {
 
   return (
     <>
-      <section className="py-10 lg:py-14 font-poppins" id="projects">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6 lg:mb-8">
-          <h2 className="m-0 font-inter text-[32px] font-extrabold text-primary tracking-tight uppercase">
-            Our Projects
-          </h2>
+      <section
+        className="py-10 lg:py-14 font-poppins px-4 md:px-8"
+        id="projects"
+      >
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 lg:mb-8">
+            <h2 className="m-0 font-inter text-[32px] font-extrabold text-primary tracking-tight uppercase">
+              Our Projects
+            </h2>
 
-          {/* Navigation Arrows */}
-          <div className="flex gap-2">
-            <Button
-              variant={"outline"}
-              size={"icon"}
-              onClick={handlePrev}
-              disabled={!canPrev}
-              aria-label="Previous projects"
-            >
-              <ChevronLeft size={24} />
-            </Button>
-            <Button
-              variant={"outline"}
-              size={"icon"}
-              onClick={handleNext}
-              disabled={!canNext}
-              aria-label="Next projects"
-            >
-              <ChevronRight className="p-0" size={24} />
-            </Button>
+            {/* Navigation Arrows */}
+            <div className="flex gap-2">
+              <Button
+                variant={"outline"}
+                size={"icon"}
+                onClick={handlePrev}
+                disabled={!canPrev}
+                aria-label="Previous projects"
+              >
+                <ChevronLeft size={24} />
+              </Button>
+              <Button
+                variant={"outline"}
+                size={"icon"}
+                onClick={handleNext}
+                disabled={!canNext}
+                aria-label="Next projects"
+              >
+                <ChevronRight className="p-0" size={24} />
+              </Button>
+            </div>
           </div>
-        </div>
 
-        {/* Cards */}
-        <div className="overflow-hidden">
-          <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
-              key={safeStart}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                duration: 0.35,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-              className="flex gap-5 justify-center py-2 px-2"
-            >
-              {visible.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+          {/* Cards */}
+          <div className="overflow-hidden">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={safeStart}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  duration: 0.35,
+                  ease: [0.25, 0.46, 0.45, 0.94],
+                }}
+                className="flex gap-5 justify-center py-2 px-2"
+              >
+                {visible.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-        {/* Pagination Dots */}
-        <div className="flex justify-center gap-2 mt-8">
-          {Array.from({ length: dotCount }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => {
-                setDirection(i > activeDot ? 1 : -1);
-                setStartIndex(Math.min(i * step, maxStart));
-              }}
-              className={`h-2 rounded-full border-none cursor-pointer p-0 transition-all duration-300 ${
-                activeDot === i ? "w-6 bg-secondary-1" : "w-2 bg-secondary-2"
-              }`}
-            />
-          ))}
+          {/* Pagination Dots */}
+          <div className="flex justify-center gap-2 mt-8">
+            {Array.from({ length: dotCount }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => {
+                  setDirection(i > activeDot ? 1 : -1);
+                  setStartIndex(Math.min(i * step, maxStart));
+                }}
+                className={`h-2 rounded-full border-none cursor-pointer p-0 transition-all duration-300 ${
+                  activeDot === i ? "w-6 bg-secondary-1" : "w-2 bg-secondary-2"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </section>
     </>

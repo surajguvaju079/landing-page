@@ -28,7 +28,7 @@ export default function WhoWeAre() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4" style={{ height: "420px" }}>
+            <div className="grid grid-cols-2 gap-4 h-[20rem] sm:h-[23.75rem] lg:h-[26.25rem]">
               <div className="relative w-full h-full rounded-3xl overflow-hidden">
                 <Image
                   src="/about2.png"
@@ -109,7 +109,7 @@ export default function WhoWeAre() {
               <h3 className="text-xl font-light text-tertiary-2">
                 What we promise:
               </h3>
-              <div className="grid grid-cols-2 gap-4 md:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 {promises.map((promise, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <span className="bg-tertiary-1 rounded-full w-6 h-6 shrink-0 flex items-center justify-center">
@@ -140,7 +140,7 @@ export default function WhoWeAre() {
               ))}
             </div>
 
-            <div className="flex items-center justify-between border-t border-gray-200 pt-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-t border-gray-200 pt-8 gap-4 sm:gap-0">
               {stats.map((stat, index) => (
                 <div key={index} className="flex items-center flex-1">
                   <div className="text-center flex-1">
@@ -152,7 +152,7 @@ export default function WhoWeAre() {
                     </p>
                   </div>
                   {index < stats.length - 1 && (
-                    <span className="text-tertiary-1 text-4xl font-bold shrink-0">
+                    <span className="hidden sm:inline text-tertiary-1 text-4xl font-bold shrink-0">
                       ·
                     </span>
                   )}

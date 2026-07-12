@@ -15,7 +15,7 @@ export default function TeamMemberCard({
   onViewProfile,
 }: TeamMemberCardProps) {
   return (
-    <div className="bg-secondary-2 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start relative min-h-55">
+    <div className="bg-secondary-2 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start relative min-h-[13.75rem]">
       {/* Photo */}
       <div className="w-full md:w-44 h-64 md:h-52 shrink-0 rounded-xl bg-tertiary-5 overflow-hidden flex items-center justify-center">
         {member.image ? (

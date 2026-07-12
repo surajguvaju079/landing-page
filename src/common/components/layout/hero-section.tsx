@@ -15,7 +15,7 @@ export default function HeroSection() {
 
       <div className="absolute inset-0 bg-black/40 z-10 rounded-b-3xl" />
 
-      <div className="relative z-20 h-full flex flex-col justify-center items-start px-8 md:px-16 lg:px-20 pt-20">
+      <div className="relative z-20 h-full flex flex-col justify-center items-start px-4 sm:px-8 md:px-16 lg:px-20 pt-20">
         <div className="max-w-md md:max-w-lg space-y-6">
           <div className="uppercase">
             <p className="text-white text-sm md:text-base font-semibold tracking-wide uppercase">

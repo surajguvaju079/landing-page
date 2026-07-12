@@ -22,16 +22,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     activeThumb === 0 ? project.mainImage : project.thumbnails[activeThumb - 1];
 
   return (
-    <div className="group flex-1 max-w-92.5 min-w-0 flex flex-col rounded-2xl overflow-hidden shadow-sm">
+    <div className="group flex-1 max-w-[23.125rem] min-w-0 flex flex-col rounded-2xl overflow-hidden shadow-sm">
       {/* Main Image */}
-      <div className="relative overflow-hidden max-w-92.5 h-68.75">
+      <div className="relative overflow-hidden max-w-[23.125rem] h-[17.1875rem]">
         <Image
           width={100}
           height={275}
           loading="eager"
           src={currentImage}
           alt={project.title}
-          className="w-full h-68.75 object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-[17.1875rem] object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {/* Location Badge */}
         <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-[#DBFFE7EB] text-[#2D762D] text-[12px] font-semibold tracking-wide px-2.5 py-1 rounded-full">
@@ -53,7 +53,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             <Image
               src={img}
               alt=""
-              className="w-17.5 h-17.5 object-cover"
+              className="w-[4.375rem] h-[4.375rem] object-cover"
               width={70}
               height={70}
             />

@@ -39,7 +39,7 @@ export default function Specialization() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-tertiary-3">
             OUR SPECIALIZATION
           </h2>
@@ -75,7 +75,7 @@ export default function Specialization() {
         <div
           ref={scrollContainerRef}
           onScroll={checkScroll}
-          className="overflow-x-auto p-8 rounded-2xl bg-tertiary-4"
+          className="overflow-x-auto p-4 sm:p-6 lg:p-8 rounded-2xl bg-tertiary-4"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           <div className="flex gap-6">

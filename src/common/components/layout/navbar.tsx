@@ -64,7 +64,7 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-gray-700 hover:text-secondary-1 font-medium transition-colors duration-300"
+                className="relative w-fit text-gray-700 hover:text-secondary-1 font-medium transition-colors duration-300 group"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary-1 transition-all duration-300 ease-out group-hover:w-full rounded-full" />

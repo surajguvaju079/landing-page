@@ -47,78 +47,80 @@ export default function TeamMembers() {
   };
 
   return (
-    <section className="py-10 lg:py-14 font-poppins" id="team">
-      {/* Header Row */}
-      <div className="flex items-center justify-between mb-6 lg:mb-8">
-        <h2 className="m-0 font-inter text-2xl md:text-[32px] font-extrabold text-primary tracking-tight uppercase">
-          Team Members
-        </h2>
+    <section className="py-10 lg:py-14 font-poppins px-4 md:px-8" id="team">
+      <div className="max-w-7xl mx-auto">
+        {/* Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 lg:mb-8">
+          <h2 className="m-0 font-inter text-2xl md:text-[32px] font-extrabold text-primary tracking-tight uppercase">
+            Team Members
+          </h2>
 
-        {/* Navigation Arrows */}
-        <div className="flex gap-2">
-          <Button
-            variant={"outline"}
-            size={"icon"}
-            onClick={prev}
-            disabled={!canPrev}
-          >
-            <ChevronLeft size={24} />
-          </Button>
-          <Button
-            variant={"outline"}
-            size={"icon"}
-            onClick={next}
-            disabled={!canNext}
-          >
-            <ChevronRight className="p-0" size={24} />
-          </Button>
+          {/* Navigation Arrows */}
+          <div className="flex gap-2">
+            <Button
+              variant={"outline"}
+              size={"icon"}
+              onClick={prev}
+              disabled={!canPrev}
+            >
+              <ChevronLeft size={24} />
+            </Button>
+            <Button
+              variant={"outline"}
+              size={"icon"}
+              onClick={next}
+              disabled={!canNext}
+            >
+              <ChevronRight className="p-0" size={24} />
+            </Button>
+          </div>
         </div>
-      </div>
 
-      {/* Card */}
-      <div className="overflow-hidden">
-        <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
-            key={currentIndex}
-            custom={direction}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              duration: 0.35,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
-          >
-            <TeamMemberCard
-              member={teamMembers[currentIndex]}
-              onViewProfile={setSelectedMember}
+        {/* Card */}
+        <div className="overflow-hidden">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={currentIndex}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{
+                duration: 0.35,
+                ease: [0.25, 0.46, 0.45, 0.94],
+              }}
+            >
+              <TeamMemberCard
+                member={teamMembers[currentIndex]}
+                onViewProfile={setSelectedMember}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Dot Indicators */}
+        <div className="flex justify-center gap-2 mt-4">
+          {teamMembers.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => {
+                setDirection(i > currentIndex ? 1 : -1);
+                setCurrentIndex(i);
+              }}
+              className={`h-2 rounded-full border-0 cursor-pointer transition-all duration-300 ${
+                i === currentIndex ? "w-6 bg-secondary-1" : "w-2 bg-secondary-2"
+              }`}
             />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+          ))}
+        </div>
 
-      {/* Dot Indicators */}
-      <div className="flex justify-center gap-2 mt-4">
-        {teamMembers.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => {
-              setDirection(i > currentIndex ? 1 : -1);
-              setCurrentIndex(i);
-            }}
-            className={`h-2 rounded-full border-0 cursor-pointer transition-all duration-300 ${
-              i === currentIndex ? "w-6 bg-secondary-1" : "w-2 bg-secondary-2"
-            }`}
-          />
-        ))}
+        {/* Modal */}
+        <TeamMemberModal
+          member={selectedMember}
+          onClose={() => setSelectedMember(null)}
+        />
       </div>
-
-      {/* Modal */}
-      <TeamMemberModal
-        member={selectedMember}
-        onClose={() => setSelectedMember(null)}
-      />
     </section>
   );
 }

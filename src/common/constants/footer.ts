@@ -13,7 +13,10 @@ export const footerData = {
   description:
     "Our Interior Design Company has completed numerous projects, ranging from modern apartments to rustic mountain homes, and our work has been featured in various publications. We are committed to providing our clients with exceptional design services that meet their needs and exceed their expectations.",
   socialLinks: {
-    instagram: "https://instagram.com",
-    facebook: "https://facebook.com",
+    instagram:
+      "https://www.tiktok.com/@standardinteri0r?_r=1&_t=ZS-97yJqY7Z2Yi",
+    facebook: "https://www.facebook.com/SI.standard/",
+    tiktok: "https://www.tiktok.com/@standardinteri0r?_r=1&_t=ZS-97yJqY7Z2Yi",
+    x: "https://x.com",
   },
 };
