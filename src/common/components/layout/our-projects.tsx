@@ -5,8 +5,9 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "../ui/button";
 import ProjectCard from "../ui/ProjectCard";
+import ProjectDetailModal from "../ui/ProjectDetailModal";
 import useResponsive from "@/common/hooks/useCardPerView";
-import { projects } from "@/common/constants/projects";
+import { projects, type Project } from "@/common/constants/projects";
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -27,6 +28,7 @@ export default function OurProjects() {
   const { cardsPerView, step } = useResponsive();
   const [startIndex, setStartIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const maxStart = Math.max(0, projects.length - cardsPerView);
   const safeStart = Math.min(startIndex, maxStart);
@@ -58,31 +60,43 @@ export default function OurProjects() {
       >
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 lg:mb-8">
-            <h2 className="m-0 font-inter text-[32px] font-extrabold text-primary tracking-tight uppercase">
-              Our Projects
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 lg:mb-8">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.3em] uppercase text-secondary-1 mb-2">
+                Portfolio
+              </p>
+              <h2 className="m-0 font-inter text-[32px] font-extrabold text-primary tracking-tight uppercase">
+                Our Projects
+              </h2>
+            </div>
 
-            {/* Navigation Arrows */}
-            <div className="flex gap-2">
-              <Button
-                variant={"outline"}
-                size={"icon"}
-                onClick={handlePrev}
-                disabled={!canPrev}
-                aria-label="Previous projects"
-              >
-                <ChevronLeft size={24} />
-              </Button>
-              <Button
-                variant={"outline"}
-                size={"icon"}
-                onClick={handleNext}
-                disabled={!canNext}
-                aria-label="Next projects"
-              >
-                <ChevronRight className="p-0" size={24} />
-              </Button>
+            <div className="flex items-center gap-4">
+              <span className="text-xs tracking-widest text-neutral-400 tabular-nums">
+                {String(activeDot + 1).padStart(2, "0")} /{" "}
+                {String(dotCount).padStart(2, "0")}
+              </span>
+
+              {/* Navigation Arrows */}
+              <div className="flex gap-2">
+                <Button
+                  variant={"outline"}
+                  size={"icon"}
+                  onClick={handlePrev}
+                  disabled={!canPrev}
+                  aria-label="Previous projects"
+                >
+                  <ChevronLeft size={24} />
+                </Button>
+                <Button
+                  variant={"outline"}
+                  size={"icon"}
+                  onClick={handleNext}
+                  disabled={!canNext}
+                  aria-label="Next projects"
+                >
+                  <ChevronRight className="p-0" size={24} />
+                </Button>
+              </div>
             </div>
           </div>
 
@@ -103,7 +117,11 @@ export default function OurProjects() {
                 className="flex gap-5 justify-center py-2 px-2"
               >
                 {visible.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    onOpenDetails={setSelectedProject}
+                  />
                 ))}
               </motion.div>
             </AnimatePresence>
@@ -118,6 +136,7 @@ export default function OurProjects() {
                   setDirection(i > activeDot ? 1 : -1);
                   setStartIndex(Math.min(i * step, maxStart));
                 }}
+                aria-label={`Go to slide ${i + 1}`}
                 className={`h-2 rounded-full border-none cursor-pointer p-0 transition-all duration-300 ${
                   activeDot === i ? "w-6 bg-secondary-1" : "w-2 bg-secondary-2"
                 }`}
@@ -126,6 +145,11 @@ export default function OurProjects() {
           </div>
         </div>
       </section>
+
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </>
   );
 }
