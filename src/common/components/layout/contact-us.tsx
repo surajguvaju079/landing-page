@@ -82,9 +82,9 @@ export default function ContactUs() {
     <section id="contact" className="py-10 lg:py-14 font-poppins px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-center mx-auto text-3xl lg:text-5xl font-semibold text-primary leading-tight uppercase tracking-tight">
-          Build Your Own Dream House Design
+          Your next chapter starts
           <br />
-          Or Any Design Now
+          with a beautiful space.
         </h2>
 
         <div className="flex flex-col gap-2 my-4">
@@ -93,10 +93,8 @@ export default function ContactUs() {
           </p>
 
           <p className="text-tertiary-2">
-            We/our proposed design suits your dream design and would love to
-            meet you for further refining of the proposal. If you have any
-            queries at any stage feel free to contact us. It is always better to
-            resolve any aspects to the design while it is still on paper.
+            Tell us about your space, your ideas, and what matters to you. Let’s
+            explore how we can bring your vision to life.
           </p>
         </div>
 
@@ -149,6 +147,7 @@ export default function ContactUs() {
 
           <div className="flex-1 min-h-[25rem] rounded-2xl border border-[#d9cfc5] overflow-hidden w-full max-w-lg mx-auto">
             <iframe
+              title="Our location in Lalitpur, Nepal"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56553.23374200949!2d85.27587890625003!3d27.63761116995254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb17872db72b93%3A0x49d9d889b74f982!2sStandard%20Interior%20pvt.ltd!5e0!3m2!1sen!2snp!4v1783871139026!5m2!1sen!2snp"
               width="100%"
               height="100%"

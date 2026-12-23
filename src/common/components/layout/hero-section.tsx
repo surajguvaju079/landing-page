@@ -1,47 +1,22 @@
 import Image from "next/image";
-import LinkButton from "./link-button";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="full-width relative w-full min-h-screen overflow-hidden">
-      <Image
-        src="/heroimage.png"
-        alt="Hero background"
-        fill
-        className="object-cover object-center z-0"
-        priority
-      />
-
-      <div className="absolute inset-0 bg-black/40 z-10 rounded-b-3xl" />
-
-      <div className="relative z-20 h-full flex flex-col justify-center items-start px-4 sm:px-8 md:px-16 lg:px-20 pt-20">
-        <div className="max-w-md md:max-w-lg space-y-6">
-          <div className="uppercase">
-            <p className="text-white text-sm md:text-base font-semibold tracking-wide uppercase">
-              Welcome to Standard Interior
-            </p>
-            <h1 className="text-4xl font-oswald md:text-5xl lg:text-6xl font-bold text-white leading-tight text-pretty">
-              Quality Craftsmanship
-            </h1>
-            <p className="text-2xl font-oswald md:text-3xl text-center font-semibold text-white mt-2">
-              For Your Dream Spaces
-            </p>
-          </div>
-
-          <p className="text-white text-sm md:text-base leading-relaxed opacity-90">
-            Professional interior and exterior design management that exceeds
-            expectations. From concept to completion, we deliver excellence.
-          </p>
-
-          <div className="pt-4">
-            <LinkButton href="#services">
-              Our Services
-              <ArrowRight size={20} />
-            </LinkButton>
-          </div>
+    <section id="home" className="premium-hero full-width">
+      <Image src="/heroimage.png" alt="Warm, carefully crafted contemporary interior" fill className="object-cover object-center" priority sizes="100vw" />
+      <div className="hero-shade" />
+      <div className="hero-content">
+        <p className="eyebrow"><span /> Interior & exterior design · Nepal</p>
+        <h1>Exceptional spaces.<br /><em>Made for you.</em></h1>
+        <p className="hero-description">Thoughtful design. Precise craftsmanship. We bring your vision to life with interiors that feel as beautiful as they look.</p>
+        <div className="hero-actions">
+          <Link href="#projects" className="premium-button">Explore our work <ArrowUpRight size={20} /></Link>
+          <Link href="#contact" className="hero-secondary">Let’s create your space <ArrowUpRight size={18} /></Link>
         </div>
       </div>
+      <div className="hero-bottom"><Link href="#whoweare"><ArrowDown size={17} /> Discover our studio</Link><span>CONCEPT. CRAFT. COMPLETION.</span></div>
     </section>
   );
 }

@@ -61,6 +61,7 @@ export default function TeamMembers() {
               variant={"outline"}
               size={"icon"}
               onClick={prev}
+              aria-label="Previous team member"
               disabled={!canPrev}
             >
               <ChevronLeft size={24} />
@@ -69,6 +70,7 @@ export default function TeamMembers() {
               variant={"outline"}
               size={"icon"}
               onClick={next}
+              aria-label="Next team member"
               disabled={!canNext}
             >
               <ChevronRight className="p-0" size={24} />
@@ -104,6 +106,8 @@ export default function TeamMembers() {
           {teamMembers.map((_, i) => (
             <button
               key={i}
+              aria-label={`View ${teamMembers[i].name}`}
+              aria-current={i === currentIndex ? "true" : undefined}
               onClick={() => {
                 setDirection(i > currentIndex ? 1 : -1);
                 setCurrentIndex(i);

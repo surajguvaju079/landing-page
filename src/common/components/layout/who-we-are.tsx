@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   promises,
   stats,
@@ -22,7 +21,7 @@ export default function WhoWeAre() {
                 src="/about1.png"
                 alt="Modern luxury interior design"
                 fill
-                // sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
                 priority
               />
@@ -34,7 +33,7 @@ export default function WhoWeAre() {
                   src="/about2.png"
                   alt="Interior hallway design"
                   fill
-                  // sizes="(max-width: 768px) 100vw, 25vw"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover"
                 />
               </div>
@@ -48,7 +47,7 @@ export default function WhoWeAre() {
                     src="/about3.png"
                     alt="Interior bedroom design"
                     fill
-                    // sizes="(max-width: 768px) 100vw, 25vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                 </div>
@@ -60,7 +59,7 @@ export default function WhoWeAre() {
                     src="/about4.png"
                     alt="Interior living room design"
                     fill
-                    // sizes="(max-width: 768px) 100vw, 25vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                 </div>
@@ -72,7 +71,7 @@ export default function WhoWeAre() {
                 src="/about5.png"
                 alt="Interior bathroom design"
                 fill
-                // sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -84,25 +83,14 @@ export default function WhoWeAre() {
               <p className="text-secondary-1 font-poppins font-semibold text-sm md:text-base tracking-widest uppercase">
                 Who We Are
               </p>
-              <span className="text-primary">One Creating Spaces That</span>
+              <span className="text-primary">Creating Spaces That</span>
               <br />
               <span className="text-primary">Reflect </span>
               <span className="text-secondary-1">Your Unique Story</span>
             </h2>
 
             <p className="text-tertiary-2 text-sm md:text-base leading-relaxed text-justify">
-              Welcome to our Standard Interior Pvt ltd, where we specialize in
-              creating beautiful, functional, and inspiring spaces that reflect
-              the unique personalities and lifestyles of our clients. Our
-              company was founded with a mission to provide exceptional design
-              services that elevate the quality of life for our clients, and we
-              have been fulfilling this mission...
-              <Link
-                href="#"
-                className="text-secondary-1 hover:text-primary font-semibold ml-1"
-              >
-                Read More
-              </Link>
+              At Standard Interior, we create beautiful, functional spaces that reflect your personality and the way you live. From the first conversation to the final detail, our team brings considered design and quality craftsmanship to homes and businesses across Nepal.
             </p>
 
             <div className="space-y-6">

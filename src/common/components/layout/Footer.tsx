@@ -95,10 +95,9 @@ export default function Footer({
 
           {/* Column 3 — Description + Socials (full-width on sm) */}
           <div className="flex flex-col gap-6 sm:col-span-2 lg:col-span-1">
-            {/*    <p className="text-sm text-tertiary-4/70 leading-relaxed">
+            <p className="text-sm text-tertiary-4/70 leading-relaxed">
               {description}
             </p>
-            */}
 
             <div className="flex flex-col gap-3">
               <h4 className="font-inter font-bold text-xs tracking-widest uppercase text-[#C8A97E]">
@@ -162,7 +161,7 @@ export default function Footer({
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 py-5 text-[13px] text-tertiary-4/40">
           <p>© {currentYear} Standard Interior Pvt Ltd | All rights reserved.</p>
           <p>
-            Designed &amp; developed by{" "}
+            Designed and developed by{" "}
             <Link
               href="https://vyomnix.com"
               target="_blank"
