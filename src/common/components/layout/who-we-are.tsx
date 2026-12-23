@@ -90,7 +90,11 @@ export default function WhoWeAre() {
             </h2>
 
             <p className="text-tertiary-2 text-sm md:text-base leading-relaxed text-justify">
-              At Standard Interior, we create beautiful, functional spaces that reflect your personality and the way you live. From the first conversation to the final detail, our team brings considered design and quality craftsmanship to homes and businesses across Nepal.
+              At Standard Interior, we create beautiful, functional spaces that
+              reflect your personality and the way you live. From the first
+              conversation to the final detail, our team brings considered
+              design and quality craftsmanship to homes and businesses across
+              Nepal.
             </p>
 
             <div className="space-y-6">
