@@ -38,12 +38,14 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <HeroSection />
-      <WhoWeAre />
-      <Specialization />
-      <OurProjects />
-      <TeamMembers />
-      <ContactUs />
+      <main id="main-content" className="full-width">
+        <HeroSection />
+        <WhoWeAre />
+        <Specialization />
+        <OurProjects />
+        <TeamMembers />
+        <ContactUs />
+      </main>
       <Footer />
     </>
   );

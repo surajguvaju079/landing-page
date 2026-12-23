@@ -132,11 +132,12 @@ export default function OurProjects() {
             {Array.from({ length: dotCount }).map((_, i) => (
               <button
                 key={i}
+                aria-label={`Go to project page ${i + 1}`}
+                aria-current={activeDot === i ? "page" : undefined}
                 onClick={() => {
                   setDirection(i > activeDot ? 1 : -1);
                   setStartIndex(Math.min(i * step, maxStart));
                 }}
-                aria-label={`Go to slide ${i + 1}`}
                 className={`h-2 rounded-full border-none cursor-pointer p-0 transition-all duration-300 ${
                   activeDot === i ? "w-6 bg-secondary-1" : "w-2 bg-secondary-2"
                 }`}
